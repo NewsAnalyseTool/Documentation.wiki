@@ -1,3 +1,4 @@
-Welcome to the Documentation!
+Welcome to the Wiki!
 
-Here you will find all the documentation for this project. Look on the right side of this page and you'll find a table of contents to navigate to the different components.
+Here you will find the documentation and information on how to build the whole project if you want to host it yourself. Have a look at the table of contents to navigate to the different pages.
+
