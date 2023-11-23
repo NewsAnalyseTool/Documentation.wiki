@@ -84,7 +84,7 @@ This is an example of a JSON object as it might be returned from the back end:
             "articleCount": 72,
             "articlePerc" : 42.11,
             "categoryCount": 4,
-            "topics": [
+            "categories": [
                 {
                     "name": "Politics",
                     "count": 34,
@@ -123,9 +123,9 @@ This is an example of a JSON object as it might be returned from the back end:
             "articleCount": 23,
             "articlePerc" : 13.45,
             "categoryCount": 4,
-            "topics": [
+            "categories": [
                 {
-                    "name": "Militär (en. Military)", 
+                    "name": "Military", 
                     "count": 3,
                     "pos": 2,
                     "posPerc": 66.67,
@@ -141,7 +141,7 @@ This is an example of a JSON object as it might be returned from the back end:
                     "negPerc": 100
                 },
                 {
-                    "name": "Wahlen (en. Elections)", 
+                    "name": "Elections", 
                     "count": 5,
                     "pos": 3,
                     "posPerc": 60,
@@ -149,7 +149,7 @@ This is an example of a JSON object as it might be returned from the back end:
                     "negPerc": 40
                 },
                 {
-                    "name": "Fußball (en. Soccer/Football)", 
+                    "name": "Football", 
                     "count":  2,
                     "pos":  1,
                     "posPerc": 50,
