@@ -1,1 +1,1 @@
-# Reddit Crawler Documentation
+This is the documentation of the reddit crawler. You can find the corresponding repository [here](https://github.com/SearchTrendAnalyseTool/RedditCrawler).
