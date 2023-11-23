@@ -1,1 +1,1 @@
-# Analysis
+This is the documentation of the analysis component. You can find the corresponding repository [here](https://github.com/SearchTrendAnalyseTool/Analysis).
