@@ -80,7 +80,7 @@ This is an example of a JSON object as it might be returned from the back end:
                 }
         ]},
         {
-            "source": "New York Times",
+            "name": "New York Times",
             "articleCount": 72,
             "articlePerc" : 42.11,
             "categoryCount": 4,
@@ -119,7 +119,7 @@ This is an example of a JSON object as it might be returned from the back end:
                 }
         ]},
         {
-            "source": "Tagesschau",
+            "name": "Tagesschau",
             "articleCount": 23,
             "articlePerc" : 13.45,
             "categoryCount": 4,
