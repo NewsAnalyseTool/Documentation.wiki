@@ -1,5 +1,5 @@
 # Documentation
-* [Documentation](./)
+* [Home](./)
 * [Crawlers](./)
 * * [Reddit Crawler](./)
 * * [New-York-Times Crawler](./)
