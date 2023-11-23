@@ -1,0 +1,1 @@
+There are currently no plans to create a Docker image for this project, but it would certainly be a good addition if we end up having time. Until then, please be patient.
