@@ -1,6 +1,6 @@
 # Documentation
 * [Home](./)
-* [Crawlers](./Crawler)
+* [Crawlers](./Crawlers)
   * [Reddit Crawler](./Reddit-Crawler)
   * [New-York-Times Crawler](./New-York-Times-Crawler)
   * [Tagesschau Crawler](./Tagesschau-Crawler)
