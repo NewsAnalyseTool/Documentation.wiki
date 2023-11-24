@@ -37,6 +37,10 @@ type Response = {
         articleCount: number;       // number of articles from this source
         articlePerc: number;        // percentage of articles from this source out of all sources
         categoryCount: number;      // number of categories from this source
+        posArticles: number;        // number of positive articles from this source
+        posArticlesPerc: number;    // percentage of positive articles from this source
+        negArticles: number;        // number of negative articles from this source
+        negArticlesPerc: number;    // percentage of negative articles from this source
         categories: {               // list of labels for articles or groups to which articles belong (e.g. "Politics", "Economy"); perhaps more detailed or specific to the source (e.g. "World War II" (detailed), "r/news" (specific to Reddit))
             name: string;           // the name of the category (see examples above)
             count: number;          // how many articles or posts belong to this category in the time period specified by the request
@@ -60,6 +64,10 @@ This is an example of a JSON object as it might be returned from the back end:
             "articleCount": 76,
             "articlePerc" : 44.44,
             "categoryCount": 2,
+            "posArticles": 19,
+            "posArticlesPerc": 25,
+            "negArticles": 57,
+            "negArticlesPerc": 75,
             "categories": [
                 {
                     "name": "r/politics",
@@ -84,6 +92,10 @@ This is an example of a JSON object as it might be returned from the back end:
             "articleCount": 72,
             "articlePerc" : 42.11,
             "categoryCount": 4,
+            "posArticles": 28,
+            "posArticlesPerc": 38.89,
+            "negArticles": 44,
+            "negArticlesPerc": 61.11,
             "categories": [
                 {
                     "name": "Politics",
@@ -123,6 +135,10 @@ This is an example of a JSON object as it might be returned from the back end:
             "articleCount": 23,
             "articlePerc" : 13.45,
             "categoryCount": 4,
+            "posArticles": 6,
+            "posArticlesPerc": 6,
+            "negArticles": 17,
+            "negArticlesPerc": 94,
             "categories": [
                 {
                     "name": "Military", 
