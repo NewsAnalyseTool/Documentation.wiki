@@ -10,10 +10,81 @@ Backend:
 * sbt
 
 ## Request-Response Cycle
-This is the definition of the API that the backend provides to the frontend. Both the endpoints and the expected responses have been defined so that both components can be developed independently. As the project evolves, this definition may be adapted to allow for additional functionality.
+This is the definition of the API that the backend provides to the frontend. Both the endpoints and the expected responses have been defined so that both components can be developed independently. As the project evolves, this definition may be adapted to allow for additional functionality. All version of the API can be found in the sections below.
+
+<details>
+<summary><h3>API v2 (Latest)</h3></summary>
+This is the second version of the API specification. Changes to version one many include the endpoints provided by the backend.
 
 ### Endpoints
-The backend currently only needs to provide a single endpoint for the frontend. When the user wants to update the data, a request is sent to the backend with a start and end date in the request body. The dates are given as a string and must follow the ISO-8601 date format (yyyy-mm-dd).
+Two endpoints must be provided by the backend:
+### 1. General Data Endpoint
+The first endpoint provides the general data of all news sources in a specific time period.
+
+The frontend will send the request to `/api/v2/general`. The start end end dates must be specified with parameters in the requested url and must follow the ISO-8601 date format (yyyy-mm-dd):
+```url
+http://127.0.0.1:5000/api/v2/data?startDate=2023-01-01&endDate=2023-12-31
+```
+The start date as well as the end date are always included in the interval. To request data from a single day, both parameters must be equal.
+
+### 1. Response JSON-Object
+The JSON object returned by the backend must have a certain structure in order for the frontend to process it.
+(This structure is indifferent with the one specified in V1)
+
+The type expected by the frontend has been defined using Typescript:
+```typescript
+type Response = {
+    totalArticles: number;          // number of articles from all sources
+    totalCategories: number;        // number of categories from all sources
+
+    sources: {                      // list of news sources
+        name: string;               // name of the source (e.g. "New York Times")
+        articleCount: number;       // number of articles from this source
+        articlePerc: number;        // percentage of articles from this source out of all sources
+        categoryCount: number;      // number of categories from this source
+        posArticles: number;        // number of positive articles from this source
+        posArticlesPerc: number;    // percentage of positive articles from this source
+        negArticles: number;        // number of negative articles from this source
+        negArticlesPerc: number;    // percentage of negative articles from this source
+        categories: {               // list of labels for articles or groups to which articles belong (e.g. "Politics", "Economy"); perhaps more detailed or specific to the source (e.g. "World War II" (detailed), "r/news" (specific to Reddit))
+            name: string;           // the name of the category (see examples above)
+            count: number;          // how many articles or posts belong to this category in the time period specified by the request
+            pos: number;            // number of the articles with positive sentiment
+            posPerc: number;        // percentage of positive articles out of all articles from this source in this category
+            neg: number;            // number of articles with negative sentiment
+            negPerc: number;        // percentage of negative articles out of all articles from this source in this category
+        }[];
+    }[];
+};
+```
+
+
+### 2. Trend Data Endpoint 
+This endpoint should provide data to display the trends of data from a news source.
+
+Have a look at the following table to understand the different attributes the response must contain:
+
+
+
+The frontend will request the route `/api/v2/trend`. The news source as well as the granularity must be specified as parameters in the url:
+```url
+http://127.0.0.1:5000/api/v2/trend?startDate=2023-01-01&endDate=2023-12-31&source=reddit&granularity=month
+```
+
+
+### 2. Response JSON-Object
+
+
+</details>
+
+***
+
+<details>
+<summary><h3>API v1 (Deprecated)</h3></summary>
+This is the first version of the API specification. It is now marked as deprecated because it uses the request body of GET requests to parse content on the server side, ignoring the [HTTP recommendations](https://www.rfc-editor.org/rfc/rfc2616#section-4.3).
+
+### Endpoints
+The backend needs to provide a single endpoint for the frontend. When the user wants to update the data, a request is sent to the backend with a start and end date in the request body. The dates are given as a string and must follow the ISO-8601 date format (yyyy-mm-dd).
 
 A request for the news data from February to August (both included) would have the following body:
 ```json
@@ -178,3 +249,4 @@ This is an example of a JSON object as it might be returned from the back end:
 ```
 
 As you can see, there is redundant data in the JSON object. For example, the total number of articles can be calculated from the number of articles per news source. In order to minimize the amount of computation in the front-end, the back-end calculates this data and provides it (partially redundantly) to the front-end, which can then simply read the data from the JSON object. Of course, the backend has the additional task of ensuring data consistency.
+</details>
