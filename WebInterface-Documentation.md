@@ -10,20 +10,20 @@ Backend:
 * sbt
 
 ## Request-Response Cycle
-This is the definition of the API that the backend provides to the frontend. Both the endpoints and the expected responses have been defined so that both components can be developed independently. As the project evolves, this definition may be adapted to allow for additional functionality. All version of the API can be found in the sections below.
+This is the definition of the API that the backend provides to the frontend. Both the endpoints and the expected responses have been defined so that both components can be developed independently. As the project evolves, this definition may be adapted to allow for additional functionality. All version of the API can be found in the sections below. Don't be surprised if the routes don't contain the version like `/api/v2/...`. The first version was not implemented by the real backend, only by the test backend. So the second version, which will be the final one, is in a sense the only one really used.
 
 <details>
 <summary><h3>API v2 (Latest)</h3></summary>
-This is the second version of the API specification. Changes to version one many include the endpoints provided by the backend.
+This is the second version of the API specification.
 
 ### Endpoints
 Two endpoints must be provided by the backend:
 ### 1. General Data Endpoint
 The first endpoint provides the general data of all news sources in a specific time period.
 
-The frontend will send the request to `/api/v2/general`. The start end end dates must be specified with parameters in the requested url and must follow the ISO-8601 date format (yyyy-mm-dd):
+The frontend will send the request to `/api/data`. The start end end dates must be specified with parameters in the requested url and must follow the ISO-8601 date format (yyyy-mm-dd):
 ```url
-http://127.0.0.1:5000/api/v2/data?startDate=2023-01-01&endDate=2023-12-31
+http://127.0.0.1:5000/api/data?startDate=2023-01-01&endDate=2023-12-31
 ```
 The start date as well as the end date are always included in the interval. To request data from a single day, both parameters must be equal.
 
@@ -44,6 +44,8 @@ type Response = {
         categoryCount: number;      // number of categories from this source
         posArticles: number;        // number of positive articles from this source
         posArticlesPerc: number;    // percentage of positive articles from this source
+        neuArticles: number;        // number of neutral articles from this source
+        neuArticlesPerc: number;    // percentage of neutral articles from this source
         negArticles: number;        // number of negative articles from this source
         negArticlesPerc: number;    // percentage of negative articles from this source
         categories: {               // list of labels for articles or groups to which articles belong (e.g. "Politics", "Economy"); perhaps more detailed or specific to the source (e.g. "World War II" (detailed), "r/news" (specific to Reddit))
@@ -51,6 +53,8 @@ type Response = {
             count: number;          // how many articles or posts belong to this category in the time period specified by the request
             pos: number;            // number of the articles with positive sentiment
             posPerc: number;        // percentage of positive articles out of all articles from this source in this category
+            neu: number;            // number of the articles with neutral sentiment
+            neuPerc: number;        // percentage of neutral articles out of all articles from this source in this category
             neg: number;            // number of articles with negative sentiment
             negPerc: number;        // percentage of negative articles out of all articles from this source in this category
         }[];
@@ -60,20 +64,54 @@ type Response = {
 
 
 ### 2. Trend Data Endpoint 
-This endpoint should provide data to display the trends of data from a news source.
+This endpoint should provide data to display the trends of data from a news source. This for example could be to display how many articles from a specific source were positive over a timespan of a year. We want to display all sentiments (positive, neutral, negative) and also the trends of different categories from the source. In addition, the absolute values as well as the relative ones should be displayed. This would make up for two parameters: dataType and valueType.
 
-Have a look at the following table to understand the different attributes the response must contain:
+<div style="margin-left: auto; margin-right: auto; width: 30%">
 
+| Parameter |           Values           | Description                                                                 |
+|-----------|:--------------------------:|-----------------------------------------------------------------------------|
+| startDate |        [yyyy-mm-dd]        | Like in the data endpoint. Specifying the earliest articles considered.     |
+| endDate   | [yyyy-mm-dd]               | Like in the data endpoint. Specifying the last date of articles considered. |
+| source    | [reddit, tagesschau, etc.] | Source the articles come from                                               |
+| dataType  | [categories, sentiment]    | The type of data the backend should send back.                              |
+| dataValue | [absolute, relative]       | Whether the values per datapoint should be percentages or absolute values.  |
 
+</div>
 
-The frontend will request the route `/api/v2/trend`. The news source as well as the granularity must be specified as parameters in the url:
+The data type can be `categories` or `sentiments. The value type can have the values `absolute` or `negative`. The frontend will request the route `/api/trend`. Two possible routes might look like the following:
 ```url
-http://127.0.0.1:5000/api/v2/trend?startDate=2023-01-01&endDate=2023-12-31&source=reddit&granularity=month
+http://127.0.0.1:5000/api/v2/trend?startDate=2023-01-01&endDate=2023-12-31&source=reddit&dataType=categories&dataValue=absolute
+http://127.0.0.1:5000/api/v2/trend?startDate=2023-01-01&endDate=2023-12-31&source=reddit&dataType=sentiment&dataValue=relative
 ```
 
 
 ### 2. Response JSON-Object
 
+```typescript
+type Response = {
+    name: string;               // name of the source (e.g. "New York Times")
+    articleCount: number;       // number of articles from this source
+    articlePerc: number;        // percentage of articles from this source out of all sources
+    categoryCount: number;      // number of categories from this source
+    posArticles: number;        // number of positive articles from this source
+    posArticlesPerc: number;    // percentage of positive articles from this source
+    neuArticles: number;        // number of neutral articles from this source
+    neuArticlesPerc: number;    // percentage of neutral articles from this source
+    negArticles: number;        // number of negative articles from this source
+    negArticlesPerc: number;    // percentage of negative articles from this source
+    categories: {               // list of labels for articles or groups to which articles belong (e.g. "Politics", "Economy"); perhaps more detailed or specific to the source (e.g. "World War II" (detailed), "r/news" (specific to Reddit))
+            name: string;           // the name of the category (see examples above)
+            count: number;          // how many articles or posts belong to this category in the time period specified by the request
+            pos: number;            // number of the articles with positive sentiment
+            posPerc: number;        // percentage of positive articles out of all articles from this source in this category
+            neu: number;            // number of the articles with neutral sentiment
+            neuPerc: number;        // percentage of neutral articles out of all articles from this source in this category
+            neg: number;            // number of articles with negative sentiment
+            negPerc: number;        // percentage of negative articles out of all articles from this source in this category
+        }[];
+    }[];
+};
+```
 
 </details>
 
