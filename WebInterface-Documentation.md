@@ -64,7 +64,7 @@ type Response = {
 
 
 ### 2. Trend Data Endpoint 
-This endpoint should provide data to display the trends of a news source over a time span. The trends are either on a global scale or for a specific source. So either all articles in a specific time span are considered or only the ones in a specific source. This gives us the first three parameters, where the first two are just for specifying the time span and are equal to the parameters of the first endpoint for general data:
+This endpoint should provide data to display the trends of a news source over a time span. The trends are always related to a specific source, so the source must be given by the frontend. This gives us three parameters, where the first two are just for specifying the time span and are equal to the parameters of the first endpoint for general data:
 
 | Parameter |           Values                        | Description                                                                 |
 |-----------|:---------------------------------------:|-----------------------------------------------------------------------------|
@@ -72,28 +72,11 @@ This endpoint should provide data to display the trends of a news source over a 
 | endDate   | any date string in yyyy-mm-dd format   | End date (included) of the time span of all articles considered             |
 | source    | reddit, tagesschau, ..., global         | The source a article must come from. Global is used when all articles should be considered in disregard of the source 
 
-Different data is displayed in the trend charts:
-* sentiment
-* number of articles
-* number of categories
-
-We specify the data type in another parameter;
-
-| Parameter |           Values                  | Description                                                                 |
-|-----------|:---------------------------------:|-----------------------------------------------------------------------------|
-| dataType  | categories, articles, sentiment   | The data that is shown in the trend chart                                   |
-
-The charts should display absolute values as well as percentages (relative values), therefor we add a parameter to specify whether the backend should respond with absolute or relative values. When dealing with relative values, there are a few things to take into consideration:
-
-1. Relative values are not informative when requested with `source=global` as  But this results in a questions. What is the absolute value? And when the frontend wants to display relative values, relative to what? Another parameter is used to help answer these questions: `scope`.
-
-The scope parameter can have two values `day` and `timeSpan`. Day means, that we consider the number of articles / topics / (pos / neg / neu) sentiments per day to compare and compute the values. Specifying `timeSpan` therefor sets the relative number to all articles / ... in that time span and not per day.
-
 
 The frontend will request the route `/api/trend`. Two possible routes might look like the following:
 ```url
-(1) http://127.0.0.1:5000/api/trend?startDate=2023-01-01&endDate=2023-12-31&source=reddit&dataType=categories&dataValue=absolute
-(2) http://127.0.0.1:5000/api/trend?startDate=2023-01-01&endDate=2023-12-31&source=reddit&dataType=sentiment&dataValue=relative
+(1) http://127.0.0.1:5000/api/trend?startDate=2023-01-01&endDate=2023-12-31&source=reddit
+(2) http://127.0.0.1:5000/api/trend?startDate=2023-01-01&endDate=2023-12-31&source=newyorktimes
 ```
 
 
@@ -101,14 +84,12 @@ The frontend will request the route `/api/trend`. Two possible routes might look
 First of all, we define the structure of the response JSON-Object with typescript as follows:
 ```typescript
 type Response = {
-    timeline: {                     // List of all data points that will be displayed as the trend
-        datapoint: {                // A single bar in the diagram consisting of several values
-            date: string;           // The date of the data point
-            values: {               // A list of values inside the bar
-                name: string;       // Name of the value (e.g. positive, negative, sports, r/news)
-                value: number;      // Value either as absolute or relative number (e.g. 120, 43,21)
-        };
-    };
+    timeline: {                 // List of all data points that will be displayed as the trend. One data point in that list is equal to a day
+        date: string;           // The date of the data point
+        pos: number;            // Number of positive articles at that date
+        neu: number;            // Number of neutral articles at that date
+        neg: number;            // Number of negative articles at that date
+    }[];
 };
 
 ```
