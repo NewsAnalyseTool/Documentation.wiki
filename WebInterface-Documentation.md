@@ -64,19 +64,11 @@ type Response = {
 
 
 ### 2. Trend Data Endpoint 
-This endpoint should provide data to display the trends of a news source over a time span. The trends are always related to a specific source, so the source must be given by the frontend. This gives us three parameters, where the first two are just for specifying the time span and are equal to the parameters of the first endpoint for general data:
+This endpoint should provide data to display the trends of a news source over a time span.
 
-| Parameter |           Values                        | Description                                                                 |
-|-----------|:---------------------------------------:|-----------------------------------------------------------------------------|
-| startDate | any date as string in yyyy-mm-dd format | Start date (inclueded )of the time span of all articles considered          |
-| endDate   | any date string in yyyy-mm-dd format   | End date (included) of the time span of all articles considered             |
-| source    | reddit, tagesschau, ..., global         | The source a article must come from. Global is used when all articles should be considered in disregard of the source 
-
-
-The frontend will request the route `/api/trend`. Two possible routes might look like the following:
+The frontend will request the route `/api/trend`. A possible route might look like the following:
 ```url
-(1) http://127.0.0.1:5000/api/trend?startDate=2023-01-01&endDate=2023-12-31&source=reddit
-(2) http://127.0.0.1:5000/api/trend?startDate=2023-01-01&endDate=2023-12-31&source=newyorktimes
+http://127.0.0.1:5000/api/trend?startDate=2023-01-01&endDate=2023-12-31
 ```
 
 
