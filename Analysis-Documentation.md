@@ -12,8 +12,6 @@ In general there is a reading stream reading from a certain collection of the mo
 
 The mongoDB is not a single instance but rather a replica set of 3 instances which is required by Spark Streaming for maintaining the connection. 
 
-## Class Diagramm
-
 # Getting Started
 In order to run the project you need:
 - JVM **11** 
