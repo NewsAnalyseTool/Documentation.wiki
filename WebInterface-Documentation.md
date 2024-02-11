@@ -1,13 +1,37 @@
 This is the documentation of the web interface. You can find the corresponding repository [here](https://github.com/SearchTrendAnalyseTool/WebInterface).
 
-## Tech Stack
-Frontend:
+
+# Frontend:
 * React (Typescript)
 * Vite
 
-Backend:
+# Backend:
 * Scala Play
 * sbt
+* ReactiveMongo for Scala Play
+
+For better understanding of the application you should know the basics of the Play Framework like package structure, application properties etc. which can be found [here](https://www.playframework.com/) and [here](https://www.manning.com/books/play-for-scala).
+
+### Backend Architecture
+The backend provides a simple REST-API for the aggregation of analyzed data. The Requests reach the contoller layer, which takes care of returning the right response. 
+The logic for the aggregation is placed in the service layer of the backend which consists of a single `AggregationService.scala` class responsible for aggregating the needed features into a response object which is then returned to the frontend through the REST-API. 
+One further layer is the repository which takes care of accessing the MongoDB through Reactive Mongo. Here we have defined certain queries for the databse like a query based on a date range. Furthermore this layer abstracts away the details like the number of databases or the collections which are accessed. 
+The core of the Backend is defined in the model layer which defines the representations of the objects handled in this application, e.g. `AnalyzedDocument`, `Source`, `TrendResponse`.
+
+### Backend Implementation Details
+#### Serving a React Frontend
+Serving the ReactJS frontend app upon landing on the "/" path of the server was accomplished thanks to [this tutorial](https://medium.com/@yohan.gz/react-with-play-framework-2-6-x-a6e15c0b7bd) which was slightly adjusted to our needs and defined scripts in the `package.json` file. 
+
+#### Repository Pattern
+Abstracting away the details for connecting to the actual databse using a repository was actually very helpful in our case because midway through the project where the backend app was already able to connect to one database we decided to create a distinct MongoDB database on the same server for each source type. With the repository pattern we just had to include the new databases in the repository class and handle the logic there with minimal changes in the other layers.
+
+#### Model
+The model layer became a bit messy overtime and could be improved by separating the model in request/response entities and databse entities (e.g. DTOs - data transfer objects). Nevertheless in a backend with this size it is still quite clear but could become a problem if the API grows. 
+
+## Starting the Application
+For the application to run on the server we have decided to extract the sensitive information like database connection credentials in a `db.conf` under `conf/` or just include the same information in the `application.conf` file.
+After that the application can be started with `sbt run` for development purposes or if you intend to run it in production mode you need to start it with `sbt runProd` which needs an application key defined in the `application.conf` file.
+During the startup the app bundles the frontend with the defined script from the `package.json` and serves it when its done. 
 
 ## Request-Response Cycle
 This is the definition of the API that the backend provides to the frontend. Both the endpoints and the expected responses have been defined so that both components can be developed independently. As the project evolves, this definition may be adapted to allow for additional functionality. All version of the API can be found in the sections below. Don't be surprised if the routes don't contain the version like `/api/v2/...`. The first version was not implemented by the real backend, only by the test backend. So the second version, which will be the final one, is in a sense the only one really used.
