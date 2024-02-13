@@ -10,6 +10,9 @@ This is the documentation of the web interface. You can find the corresponding r
 * sbt
 * ReactiveMongo for Scala Play
 
+***
+
+
 ## Backend
 
 For better understanding of the application you should know the basics of the Play Framework like package structure, application properties etc. which can be found [here](https://www.playframework.com/) and [here](https://www.manning.com/books/play-for-scala).
@@ -34,6 +37,8 @@ The model layer became a bit messy overtime and could be improved by separating 
 For the application to run on the server we have decided to extract the sensitive information like database connection credentials in a `db.conf` under `conf/` or just include the same information in the `application.conf` file.
 After that the application can be started with `sbt run` for development purposes or if you intend to run it in production mode you need to start it with `sbt runProd` which needs an application key defined in the `application.conf` file.
 During the startup the app bundles the frontend with the defined script from the `package.json` and serves it when its done. 
+
+***
 
 ## Request-Response Cycle
 This is the definition of the API that the backend provides to the frontend. Both the endpoints and the expected responses have been defined so that both components can be developed independently. As the project evolves, this definition may be adapted to allow for additional functionality. All version of the API can be found in the sections below. Don't be surprised if the routes don't contain the version like `/api/v2/...`. The first version was not implemented by the real backend, only by the test backend. So the second version, which will be the final one, is in a sense the only one really used.
