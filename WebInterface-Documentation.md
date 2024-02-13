@@ -1,14 +1,16 @@
 This is the documentation of the web interface. You can find the corresponding repository [here](https://github.com/SearchTrendAnalyseTool/WebInterface).
 
-
-# Frontend:
+## Technology Stack
+#### Frontend:
 * React (Typescript)
 * Vite
 
-# Backend:
+#### Backend:
 * Scala Play
 * sbt
 * ReactiveMongo for Scala Play
+
+## Backend
 
 For better understanding of the application you should know the basics of the Play Framework like package structure, application properties etc. which can be found [here](https://www.playframework.com/) and [here](https://www.manning.com/books/play-for-scala).
 
@@ -40,9 +42,13 @@ This is the definition of the API that the backend provides to the frontend. Bot
 <summary><h3>API v2 (Latest)</h3></summary>
 This is the second version of the API specification.
 
-### Endpoints
-Two endpoints must be provided by the backend:
-### 1. General Data Endpoint
+In this version, a second endpoint was defined. The first endpoint (still) responses with general data for all news sources. The new endpoint returns the 
+
+As you can see, there is redundant data in the JSON object. For example, the total number of articles can be calculated from the number of articles per news source. In order to minimize the amount of computation in the front-end, the back-end calculates this data and provides it (partially redundantly) to the front-end, which can then simply read the data from the JSON object. Of course, the backend has the additional task of ensuring data consistency.
+
+
+<details>
+<summary><h3>1. General Data Endpoint</h3></summary>
 The first endpoint provides the general data of all news sources in a specific time period.
 
 The frontend will send the request to `/api/data`. The start end end dates must be specified with parameters in the requested url and must follow the ISO-8601 date format (yyyy-mm-dd):
@@ -51,7 +57,7 @@ http://127.0.0.1:5000/api/data?startDate=2023-01-01&endDate=2023-12-31
 ```
 The start date as well as the end date are always included in the interval. To request data from a single day, both parameters must be equal.
 
-### 1. Response JSON-Object
+#### Response JSON-Object
 The JSON object returned by the backend must have a certain structure in order for the frontend to process it.
 (This structure is indifferent with the one specified in V1)
 
@@ -86,9 +92,132 @@ type Response = {
 };
 ```
 
+#### Example JSON-Object
+```json
+{
+  "totalArticles": 135,
+  "totalCategories": 7,
+  "sources": [
+    {
+      "name": "Reddit",
+      "articleCount": 54,
+      "articlePerc": 40,
+      "categoryCount": 3,
+      "posArticles": 20,
+      "posArticlesPerc": 37.04,
+      "neuArticles": 14,
+      "neuArticlesPerc": 25.93,
+      "negArticles": 20,
+      "negArticlesPerc": 37.04,
+      "categories": [
+        {
+          "name": "r/news",
+          "count": 23,
+          "pos": 14,
+          "posPerc": 60.87,
+          "neu": 4,
+          "neuPerc": 17.39,
+          "neg": 5,
+          "negPerc": 21.74
+        },
+        {
+          "name": "r/politics",
+          "count": 23,
+          "pos": 4,
+          "posPerc": 17.39,
+          "neu": 9,
+          "neuPerc": 39.13,
+          "neg": 10,
+          "negPerc": 43.48
+        },
+        {
+          "name": "r/worldnews",
+          "count": 8,
+          "pos": 2,
+          "posPerc": 25,
+          "neu": 1,
+          "neuPerc": 12.5,
+          "neg": 5,
+          "negPerc": 62.5
+        }
+      ]
+    },
+    {
+      "name": "New York Times",
+      "articleCount": 38,
+      "articlePerc": 28.15,
+      "categoryCount": 2,
+      "posArticles": 11,
+      "posArticlesPerc": 28.95,
+      "neuArticles": 10,
+      "neuArticlesPerc": 26.32,
+      "negArticles": 17,
+      "negArticlesPerc": 44.74,
+      "categories": [
+        {
+          "name": "Football",
+          "count": 18,
+          "pos": 8,
+          "posPerc": 44.44,
+          "neu": 2,
+          "neuPerc": 11.11,
+          "neg": 8,
+          "negPerc": 44.44
+        },
+        {
+          "name": "Elections",
+          "count": 20,
+          "pos": 3,
+          "posPerc": 15,
+          "neu": 8,
+          "neuPerc": 40,
+          "neg": 9,
+          "negPerc": 45
+        }
+      ]
+    },
+    {
+      "name": "Tagesschau",
+      "articleCount": 43,
+      "articlePerc": 31.85,
+      "categoryCount": 2,
+      "posArticles": 13,
+      "posArticlesPerc": 30.23,
+      "neuArticles": 17,
+      "neuArticlesPerc": 39.53,
+      "negArticles": 13,
+      "negArticlesPerc": 30.23,
+      "categories": [
+        {
+          "name": "Sport",
+          "count": 11,
+          "pos": 4,
+          "posPerc": 36.36,
+          "neu": 2,
+          "neuPerc": 18.18,
+          "neg": 5,
+          "negPerc": 45.45
+        },
+        {
+          "name": "Berlin",
+          "count": 32,
+          "pos": 9,
+          "posPerc": 28.12,
+          "neu": 15,
+          "neuPerc": 46.88,
+          "neg": 8,
+          "negPerc": 25
+        }
+      ]
+    }
+  ]
+}
+```
+</details>
 
-### 2. Trend Data Endpoint 
-This endpoint should provide data to display the trends of a news source over a time span.
+<details>
+<summary><h3>2. Trend Data Endpoint </h3></summary>
+This endpoint should provide data to display the trends of positive, neutral and negative articles from a news source over a time span.
 
 The frontend will request the route `/api/trend`. A possible route might look like the following:
 ```url
@@ -96,23 +225,171 @@ http://127.0.0.1:5000/api/trend?startDate=2023-01-01&endDate=2023-12-31
 ```
 
 
-### 2. Response JSON-Object
-First of all, we define the structure of the response JSON-Object with typescript as follows:
+#### Response JSON-Object
+First of all, we define the structure of the response JSON-Object with Typescript as follows:
 ```typescript
 type Response = {
-    timeline: {                 // List of all data points that will be displayed as the trend. One data point in that list is equal to a day
+    source: string;             // The source to which the data points belong
+    datapoints: {               // List of all data points that will be displayed as the trend. One data point in that list is equal to a day
         date: string;           // The date of the data point
         pos: number;            // Number of positive articles at that date
-        neu: number;            // Number of neutral articles at that date
+        neut: number;           // Number of neutral articles at that date
         neg: number;            // Number of negative articles at that date
     }[];
-};
+}[];
+```
+As you can see, the response is actually a list containing the trend data for all news sources. The frontend can then select the parts it wants to display.
 
+#### Example JSON-Object
+
+```json
+[
+  {
+    "source": "Reddit",
+    "datapoints": [
+      {
+        "date": "2023-01-01",
+        "pos": 12,
+        "neut": 11,
+        "neg": 11
+      },
+      {
+        "date": "2023-01-02",
+        "pos": 13,
+        "neut": 9,
+        "neg": 1
+      },
+      {
+        "date": "2023-01-03",
+        "pos": 15,
+        "neut": 2,
+        "neg": 4
+      },
+      {
+        "date": "2023-01-04",
+        "pos": 4,
+        "neut": 7,
+        "neg": 8
+      },
+      {
+        "date": "2023-01-05",
+        "pos": 11,
+        "neut": 12,
+        "neg": 15
+      },
+      {
+        "date": "2023-01-06",
+        "pos": 14,
+        "neut": 0,
+        "neg": 14
+      },
+      {
+        "date": "2023-01-07",
+        "pos": 2,
+        "neut": 13,
+        "neg": 6
+      }
+    ]
+  },
+  {
+    "source": "Tagesschau",
+    "datapoints": [
+      {
+        "date": "2023-01-01",
+        "pos": 14,
+        "neut": 12,
+        "neg": 10
+      },
+      {
+        "date": "2023-01-02",
+        "pos": 0,
+        "neut": 15,
+        "neg": 13
+      },
+      {
+        "date": "2023-01-03",
+        "pos": 3,
+        "neut": 6,
+        "neg": 5
+      },
+      {
+        "date": "2023-01-04",
+        "pos": 5,
+        "neut": 15,
+        "neg": 3
+      },
+      {
+        "date": "2023-01-05",
+        "pos": 5,
+        "neut": 0,
+        "neg": 11
+      },
+      {
+        "date": "2023-01-06",
+        "pos": 4,
+        "neut": 4,
+        "neg": 4
+      },
+      {
+        "date": "2023-01-07",
+        "pos": 13,
+        "neut": 13,
+        "neg": 12
+      }
+    ]
+  },
+  {
+    "source": "NewYorkTimes",
+    "datapoints": [
+      {
+        "date": "2023-01-01",
+        "pos": 9,
+        "neut": 4,
+        "neg": 9
+      },
+      {
+        "date": "2023-01-02",
+        "pos": 5,
+        "neut": 14,
+        "neg": 12
+      },
+      {
+        "date": "2023-01-03",
+        "pos": 14,
+        "neut": 14,
+        "neg": 8
+      },
+      {
+        "date": "2023-01-04",
+        "pos": 6,
+        "neut": 0,
+        "neg": 14
+      },
+      {
+        "date": "2023-01-05",
+        "pos": 10,
+        "neut": 9,
+        "neg": 7
+      },
+      {
+        "date": "2023-01-06",
+        "pos": 5,
+        "neut": 7,
+        "neg": 15
+      },
+      {
+        "date": "2023-01-07",
+        "pos": 10,
+        "neut": 5,
+        "neg": 8
+      }
+    ]
+  }
+]
 ```
 
 </details>
-
-***
+</details>
 
 <details>
 <summary><h3>API v1 (Deprecated)</h3></summary>
