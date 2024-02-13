@@ -1,1 +1,0 @@
-Sadly, we didn't had enough time to create a setup with docker (and kubernetes) but it would certainly be a good addition.
