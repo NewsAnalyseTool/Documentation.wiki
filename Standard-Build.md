@@ -1,3 +1,0 @@
-This is the standard process for building the project and running it on a server or locally. We used this installation to run the project on a VM provided by our university. If we have enough time, we would like to add a build process using [docker](./Docker-Build). Using Docker will hopefully make the build faster and easier.
-
-Please note that it may take some time to provide a detailed build process as the whole project is still under construction.
