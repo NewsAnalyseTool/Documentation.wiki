@@ -1,1 +1,1 @@
-There are currently no plans to create a Docker image for this project, but it would certainly be a good addition if we end up having time. Until then, please be patient.
+Sadly, we didn't had enough time to create a setup with docker (and kubernetes) but it would certainly be a good addition.
