@@ -12,7 +12,6 @@ This is the documentation of the web interface. You can find the corresponding r
 
 ***
 
-
 ## Backend
 
 For better understanding of the application you should know the basics of the Play Framework like package structure, application properties etc. which can be found [here](https://www.playframework.com/) and [here](https://www.manning.com/books/play-for-scala).
@@ -40,6 +39,32 @@ During the startup the app bundles the frontend with the defined script from the
 
 ***
 
+## Frontend
+The frontend was developed with React in Typescript and uses the MaterialUI library for charts and some other small components. If you are wondering why almost every component has an associated .css file, even though we used the MaterialUI library, it is because it was added at the end of the project and was more the fix for another library we used to draw the diagrams before. The most components are therefor "clean" React components and import a stylesheet.
+
+
+### React Components
+There are several components, but the most important ones are described below:
+
+#### Main Component
+The root of all components is of course the `MainComponent.tsx`. It not only contains all other components, but also handles requests to the backend and states that need to be shared between components.
+
+#### Selection Row Component
+The `SelectionRowComponent.tsx` is what you see at the top of the frontend. It handles the selection of a time span and has the buttons to switch between the general data view and the trend data view.
+
+#### News Source Element Component
+When the general data view is selected, you will see a number of rows with the same structure in a kind of list. Each of these "entries" in the list is a `NewsSourceElement.tsx` component. Each of them displays the data for a particular news source. It also contains the pie chart for the distribution of categories from that news source, and the donut chart for the distribution of sentiment.
+
+#### Sentiment Trend Chart Component
+This component is repeated in a list like the NewsSourceElement component, but it is displayed only when you have selected the trend data view. It consists mainly of a graph showing the evolution of the sentiment of a news source's articles.
+
+### Starting the Frontend
+Inside the `ui` folder you will find a `config.json` file. Change the ip address and port to where the frontend can reach the API of the real backend. Starting the backend is described a bit further down this page.
+
+_(Have a look at the [README](https://github.com/SearchTrendAnalyseTool/WebInterface) of the WebInterface repo, if you want to run the frontend without setting up the whole project.)_
+
+***
+
 ## Request-Response Cycle
 This is the definition of the API that the backend provides to the frontend. Both the endpoints and the expected responses have been defined so that both components can be developed independently. As the project evolves, this definition may be adapted to allow for additional functionality. All version of the API can be found in the sections below. Don't be surprised if the routes don't contain the version like `/api/v2/...`. The first version was not implemented by the real backend, only by the test backend. So the second version, which will be the final one, is in a sense the only one really used.
 
@@ -47,14 +72,14 @@ This is the definition of the API that the backend provides to the frontend. Bot
 <summary><h3>API v2 (Latest)</h3></summary>
 This is the second version of the API specification.
 
-In this version, a second endpoint was defined. The first endpoint (still) responses with general data for all news sources. The new endpoint returns the 
-
-As you can see, there is redundant data in the JSON object. For example, the total number of articles can be calculated from the number of articles per news source. In order to minimize the amount of computation in the front-end, the back-end calculates this data and provides it (partially redundantly) to the front-end, which can then simply read the data from the JSON object. Of course, the backend has the additional task of ensuring data consistency.
+In this version, a second endpoint was defined. The first endpoint (still) responses with general data for all news sources. The new endpoint returns the trend of positive, neutral and negative articles. In order to minimize the amount of computation in the front-end, the back-end still calculates and provides (partially redundantly) data to the front-end, which can then simply read the data from the JSON object.
 
 
 <details>
 <summary><h3>1. General Data Endpoint</h3></summary>
 The first endpoint provides the general data of all news sources in a specific time period.
+
+![image](https://github.com/NewsAnalyseTool/Documentation/assets/50482788/8a078bbc-942d-4ece-a2aa-be588e0639b6)
 
 The frontend will send the request to `/api/data`. The start end end dates must be specified with parameters in the requested url and must follow the ISO-8601 date format (yyyy-mm-dd):
 ```url
@@ -223,6 +248,8 @@ type Response = {
 <details>
 <summary><h3>2. Trend Data Endpoint </h3></summary>
 This endpoint should provide data to display the trends of positive, neutral and negative articles from a news source over a time span.
+
+![image](https://github.com/NewsAnalyseTool/Documentation/assets/50482788/780d5764-e2c8-4b2f-bb40-a18981b21cb6)
 
 The frontend will request the route `/api/trend`. A possible route might look like the following:
 ```url
@@ -395,6 +422,9 @@ As you can see, the response is actually a list containing the trend data for al
 
 </details>
 </details>
+
+
+***
 
 <details>
 <summary><h3>API v1 (Deprecated)</h3></summary>
