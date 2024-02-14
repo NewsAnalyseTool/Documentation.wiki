@@ -59,7 +59,7 @@ When the general data view is selected, you will see a number of rows with the s
 This component is repeated in a list like the NewsSourceElement component, but it is displayed only when you have selected the trend data view. It consists mainly of a graph showing the evolution of the sentiment of a news source's articles.
 
 ### Starting the Frontend
-Inside the `ui` folder you will find a `config.json` file. Change the ip address and port to where the frontend can reach the API of the real backend. Starting the backend is described a bit further down this page.
+Inside the `ui` folder you will find a `config.json` file. Change the ip address and port to where the frontend can reach the API of the real backend. Starting the backend was already described a bit further up this page.
 
 _(Have a look at the [README](https://github.com/SearchTrendAnalyseTool/WebInterface) of the WebInterface repo, if you want to run the frontend without setting up the whole project.)_
 
