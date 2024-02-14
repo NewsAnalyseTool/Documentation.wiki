@@ -1,0 +1,1 @@
+This is the documentation of the BBC crawler. You can find the corresponding repository currently [here](https://github.com/NewsAnalyseTool/BBCScalaCrawler).

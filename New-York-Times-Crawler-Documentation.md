@@ -1,1 +1,0 @@
-This is the documentation of the New York Times crawler. You can find the corresponding repository currently [nowhere](https://github.com/SearchTrendAnalyseTool/NewYorkTimesCrawler).
