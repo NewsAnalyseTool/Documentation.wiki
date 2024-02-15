@@ -26,8 +26,6 @@ For a better understanding, this is what the architecture looks like:
 
 ---
 
-## Programming Languages
-
 ## Database
 All data is stored in a MongoDB with different collections. Each crawler and the analysis component has its own collection.
 
