@@ -12,7 +12,6 @@ die Anzahl der ausgegebenen Menge kann in der main funktion bestimmt werden!
 1. [Voraussetzungen](#voraussetzungen)
 2. [Installation und Setup](#installation-und-setup)
 3. [Ausführung des Programms](#ausführung-des-programms)
-4. [Support](#support)
 
 ## Voraussetzungen
 
