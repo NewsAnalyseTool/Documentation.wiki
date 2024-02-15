@@ -1,8 +1,7 @@
 This is the documentation of the reddit crawler. You can find the corresponding repository [here](https://github.com/SearchTrendAnalyseTool/RedditCrawler).
 
 # Überblick
-Dieses Projekt ermöglicht das Abrufen von den beliebtesten Posts aus der Reddit Plattform mithilfe der Reddit API.
-die Anzahl der ausgegebenen Menge kann in der main funktion bestimmt werden!
+Dieses Projekt ermöglicht das Abrufen von Posts aus der Reddit Plattform mithilfe der Reddit API.
 
 # Architektur
 <img width="1209" alt="Screenshot 2024-02-15 at 15 29 24" src="https://github.com/NewsAnalyseTool/Documentation/assets/44241462/4d8e4699-4b60-4d98-8fd3-69a91d4de6c1">
