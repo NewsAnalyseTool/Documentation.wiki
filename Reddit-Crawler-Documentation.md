@@ -1,6 +1,6 @@
 This is the documentation of the reddit crawler. You can find the corresponding repository [here](https://github.com/SearchTrendAnalyseTool/RedditCrawler).
 
-# Reddit Crawler in Scala
+# Überblick
 Dieses Projekt ermöglicht das Abrufen von den beliebtesten Posts aus der Reddit Plattform mithilfe der Reddit API.
 die Anzahl der ausgegebenen Menge kann in der main funktion bestimmt werden!
 
