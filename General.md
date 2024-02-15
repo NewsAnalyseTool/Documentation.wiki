@@ -21,10 +21,10 @@ Once the goal for the project was clear, we thought about an architecture and it
 For a better understanding, this is what the architecture looks like:
 <img width="4556" alt="Untitled(1)" src="https://github.com/NewsAnalyseTool/Documentation/assets/50482788/9cf44707-2ee3-47b2-9f1b-7dfdcf5e6d11">
 
+## Running the Project
+Our university provided us with a virtual machine on which we could run the components permanently. In particular, shell scripts were used for this, which can be found in [this](https://github.com/NewsAnalyseTool/Scripte) repository. How to start the individual components is described in the corresponding wiki articles.
 
-
-
----
+Since errors during the runtime of the individual components might have been detected quite late by us, a Discord bot was also developed, which informed us about problems in a Discord channel. This meant that someone didn't always have to log into the VM and manually check whether the components were running properly. The Discord bot has its own repository [here](https://github.com/NewsAnalyseTool/DiscordBotForVM)
 
 ## Database
 All data is stored in a MongoDB with different collections. Each crawler and the analysis component has its own collection.
