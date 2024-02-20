@@ -1,7 +1,5 @@
 This is the documentation of the topic modeling component. You can find the corresponding repository [here](https://github.com/NewsAnalyseTool/topicmodel_wordcloud_analysis).
 
-# Topic Modelling
-
 ## Description
 A module of the HTW Search Trend Analysis Project. It performs topic modelling on a provided Dataset.
 The text Data of a specific format is read from the MongoDB and then the component creates a new Document for the results. 
