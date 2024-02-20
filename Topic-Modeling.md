@@ -1,5 +1,4 @@
-This is the documentation of the topic modeling component. You can find the corresponding repository [here]
-(https://github.com/NewsAnalyseTool/topicmodel_wordcloud_analysis).
+This is the documentation of the topic modeling component. You can find the corresponding repository [here](https://github.com/NewsAnalyseTool/topicmodel_wordcloud_analysis).
 
 # Topic Modelling
 
@@ -33,7 +32,7 @@ src_collection_name = DUMMY_SRC
 ## Adding an embedding_model
 You should download your preferred embedding_model and put it in {project root}/private_dir. 
 A usable one can be found here:  
-https://www.kaggle.com/models/google/universal-sentence-encoder/frameworks/tensorFlow2/variations/multilingual
+https://www.kaggle.com/models/google/universal-sentence-encoder/frameworks/tensorFlow2/variations/multilingual  
 If you do not have one, top2vec will download a standard usable one to your temp folder, 
 this might lead to issues after around 7 days starting with the first launch. 
 To bug fix you should download one as instructed or delete the folder that shown in the Error.
