@@ -7,7 +7,7 @@ The results take the form of word vectors that together describe the topic mathe
 
 The topic modeling component was developed at the end of the project and unfortunately could not be integrated into the whole project due to lack of time. That's why the topics are not visualized in the frontend. However, you can still run it and look at the word clouds yourself.
 
-This component uses Top2Vec for more information on that refer to this: https://github.com/ddangelov/Top2Vec
+This component uses Top2Vec for more information on that refer to [this](https://github.com/ddangelov/Top2Vec)  
 
 ## Getting Started
   Requirements
