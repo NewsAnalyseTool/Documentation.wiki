@@ -3,11 +3,10 @@ This is the documentation of the BBC crawler. You can find the corresponding rep
 # Overview
 
 This program retrieves all news available on the BBC RSS feeds for world and top categories and writes
- their content into a MongoDB. It gathers a list of links from these feeds:
-  [World RSS Feed](https://feeds.bbci.co.uk/news/world/rss.xml) and [Top RSS Feed](https://feeds.bbci.co.uk/news/rss.xml), then uses this list to scrape every 
-  item using jsoup and HTML tags corresponding to the desired data. After this process, the program scrapes each link to obtain the content needed to fill out 
-  z65t+üpo
-   the Dataobject described in the overview page.
+their content into a MongoDB. It gathers a list of links from these feeds:
+[World RSS Feed](https://feeds.bbci.co.uk/news/world/rss.xml) and [Top RSS Feed](https://feeds.bbci.co.uk/news/rss.xml), then uses this list to scrape every 
+item using jsoup and HTML tags corresponding to the desired data. After this process, the program scrapes each link to obtain the content needed to fill out 
+the Dataobject described in the overview page.
 
 # Installation and Setup
 
