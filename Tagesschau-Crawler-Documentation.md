@@ -5,7 +5,7 @@ This is the documentation of the Tagesschau crawler. You can find the correspond
 This program retrieves all available news from the Taggeschau news API and writes
 their content into a MongoDB. It gathers a list of news items from [Tagesschau-News-API ](https://tagesschau.de/api2/news/), then interates trough the list to crawl every item using jsoup and HTML tags corresponding to the desired data and saving it in a JSON object to obtain the content needed to fill out the Dataobject described in the overview page.
 
-![Tagesschau_Crawler_Img](https://imgur.com/ZtCrkgm)
+![Tagesschau_Crawler_Img](https://i.imgur.com/ZtCrkgm.png)
 
 # Installation and Setup
 
