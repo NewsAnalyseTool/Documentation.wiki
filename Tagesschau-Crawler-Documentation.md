@@ -2,7 +2,7 @@ This is the documentation of the Tagesschau crawler. You can find the correspond
 
 # Overview
 
-This program fetches the latest news from the Taggeschau news API and stores them in a MongoDB database. It starts by obtaining a list of news items from [Tagesschau-News-API ](https://tagesschau.de/api2/news/). Then, it iterates through each item, using jsoup to crawl the content by targeting specific HTML tags that contain the desired data. Finally, it saves this information into a JSON object, making it ready for further analysis.
+This program fetches the latest news from the Taggeschau news API and stores them in a MongoDB database. It starts by obtaining a list of news items from [Tagesschau-News-API ](https://tagesschau.de/api2/news/). Then, it iterates through each item, using jsoup to crawl the content by targeting specific HTML tags that contain the desired data. Finally, it convertes this information into a JSON document which is inserted into the database, making it ready for further analysis.
 
 ![Tagesschau_Crawler_Img](https://i.imgur.com/bGDX6qr.png)
 
